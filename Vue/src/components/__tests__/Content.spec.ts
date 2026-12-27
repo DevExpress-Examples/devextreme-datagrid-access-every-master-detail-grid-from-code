@@ -1,16 +1,13 @@
 import { describe, it, expect } from 'vitest';
 
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import Content from '../HomeContent.vue';
 
 describe('Content', () => {
-  it('renders properly', () => {
-    const wrapper = mount(Content, { props: { text: 'count' } });
-    expect(wrapper.text()).toContain('count');
-  });
-
-  it('renders the DevExtreme widget', () => {
-    const wrapper = mount(Content, { props: { text: 'count' } });
+  it('renders the DevExtreme DataGrid with employees', async () => {
+    const wrapper = mount(Content);
+    await flushPromises();
     expect(wrapper.find('.dx-widget').exists()).toBe(true);
+    await expect.poll(() => wrapper.text()).toContain('Heart');
   });
 });
