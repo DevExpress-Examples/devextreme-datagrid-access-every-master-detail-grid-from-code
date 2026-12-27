@@ -8,4 +8,9 @@ describe('Content', () => {
     const wrapper = mount(Content, { props: { text: 'count' } });
     expect(wrapper.text()).toContain('count');
   });
+
+  it('renders the DevExtreme widget', () => {
+    const wrapper = mount(Content, { props: { text: 'count' } });
+    expect(wrapper.find('.dx-widget').exists()).toBe(true);
+  });
 });

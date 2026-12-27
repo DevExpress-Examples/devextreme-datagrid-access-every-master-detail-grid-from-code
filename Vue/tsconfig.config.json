@@ -8,6 +8,7 @@
   ],
   "compilerOptions": {
     "composite": true,
+    "lib": ["ES2023"],
     "types": [
       "node"
     ],
