@@ -1,3 +1,32 @@
 <div class="default-style">
-  <dx-button [text]="buttonText" (onClick)="onClick($event)"></dx-button>
+  <dx-data-grid [dataSource]="employees" keyExpr="ID" [showBorders]="true">
+    <dxi-data-grid-column dataField="FirstName"></dxi-data-grid-column>
+    <dxi-data-grid-column dataField="LastName"></dxi-data-grid-column>
+    <dxi-data-grid-column dataField="Position"></dxi-data-grid-column>
+    <dxi-data-grid-column dataField="State"></dxi-data-grid-column>
+    <dxi-data-grid-column dataField="BirthDate"></dxi-data-grid-column>
+    <dxo-data-grid-master-detail
+      [enabled]="true"
+      template="detail"
+    ></dxo-data-grid-master-detail>
+    <div *dxTemplate="let employee of 'detail'">
+      <dx-button
+        class="focus-button"
+        text="Focus row"
+        (onClick)="focusFirstRow(detailGrid)"
+      ></dx-button>
+      <dx-data-grid
+        #detailGrid
+        [dataSource]="tasksByEmployee.get(employee.key)"
+        keyExpr="ID"
+        [focusedRowEnabled]="true"
+        [showBorders]="true"
+      >
+        <dxi-data-grid-column dataField="Subject"></dxi-data-grid-column>
+        <dxi-data-grid-column dataField="StartDate"></dxi-data-grid-column>
+        <dxi-data-grid-column dataField="DueDate"></dxi-data-grid-column>
+        <dxi-data-grid-column dataField="Priority"></dxi-data-grid-column>
+      </dx-data-grid>
+    </div>
+  </dx-data-grid>
 </div>

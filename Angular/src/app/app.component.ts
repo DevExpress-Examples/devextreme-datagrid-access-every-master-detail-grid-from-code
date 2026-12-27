@@ -1,22 +1,21 @@
 import { Component } from '@angular/core';
-import { DxButtonModule } from 'devextreme-angular';
-import { ClickEvent } from 'devextreme/ui/button';
+import { DxButtonModule, DxDataGridModule, type DxDataGridComponent } from 'devextreme-angular';
+import { employees, tasks } from './data';
 
 @Component({
     selector: 'app-root',
-    imports: [DxButtonModule],
+    imports: [DxButtonModule, DxDataGridModule],
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
-  title = 'Angular';
+  readonly employees = employees;
 
-  counter = 0;
+  readonly tasksByEmployee = new Map(
+    employees.map(({ ID }) => [ID, tasks.filter((task) => task.EmployeeID === ID)]),
+  );
 
-  buttonText = 'Click count: 0';
-
-  onClick(_e: ClickEvent): void {
-    this.counter++;
-    this.buttonText = `Click count: ${this.counter}`;
+  focusFirstRow(detailGrid: DxDataGridComponent): void {
+    detailGrid.instance.option('focusedRowIndex', 0);
   }
 }

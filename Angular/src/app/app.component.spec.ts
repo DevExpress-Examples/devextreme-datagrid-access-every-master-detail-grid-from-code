@@ -13,9 +13,12 @@ describe('AppComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render the DevExtreme widget', () => {
+  it('should render the DevExtreme DataGrid with employees', async () => {
     const fixture = TestBed.createComponent(AppComponent);
+    const element = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).querySelector('.dx-widget')).toBeTruthy();
+    await fixture.whenStable();
+    expect(element.querySelector('.dx-widget')).toBeTruthy();
+    await vi.waitFor(() => expect(element.textContent).toContain('Heart'));
   });
 });
