@@ -1,7 +1,8 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import App from './App.tsx';
 
-test('renders the DevExtreme widget', () => {
+test('renders the DevExtreme DataGrid with employees', async () => {
   const { container } = render(<App />);
   expect(container.querySelector('.dx-widget')).toBeInTheDocument();
+  expect(await screen.findByText('Heart')).toBeInTheDocument();
 });
