@@ -10,8 +10,6 @@ This example illustrates how to access the detail DataGrid instance from the [on
 
 The main idea is to generate every detail grid's `id` dynamically so that we can address the grid's instance in the `onClick` event handler later. Although this example is focused on the DataGrid widget, the same approach is applicable for any other widget placed into the masterDetail template.
 
-In Angular, React, and Vue, each detail template keeps a reference to its own grid, and the button uses this reference instead of an `id`.
-
 ![DevExtreme DataGrid Master-Detail - How to access every detail grid from code](images/datagrid-master-detail.png)
 
 ## Files to Review
